@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:primeiro_app_flutter/extensions/extensions.dart';
 import 'package:primeiro_app_flutter/models/pessoa.dart';
 
 class PessoaListTile extends StatefulWidget {
@@ -12,8 +12,8 @@ class PessoaListTile extends StatefulWidget {
 
 class _PessoaListTileState extends State<PessoaListTile> {
 
+  @override
   void initState() {
-    print('Iniciando pessoa: ${widget.pessoa.id}');
     super.initState();
   }
   @override
@@ -24,14 +24,13 @@ class _PessoaListTileState extends State<PessoaListTile> {
         leading: Text('ID: ${widget.pessoa.id}'),
         title: Text('Nome: ${widget.pessoa.nome}'),
         subtitle: Text('Altura: ${widget.pessoa.altura} cm'),
-        trailing: Text('Peso: ${widget.pessoa.peso.toStringAsFixed(1)} kg'),
+        trailing: Text('Peso: ${widget.pessoa.peso.paraPeso()}'),
       ),
     );
   }
 
 @override
 void dispose() {
-      print('Removendo pessoa: ${widget.pessoa.id}');
       super.dispose();
   }
 }

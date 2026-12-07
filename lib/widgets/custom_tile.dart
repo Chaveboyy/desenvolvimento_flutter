@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 
@@ -7,6 +8,7 @@ class CustomTile extends StatelessWidget {
   final Widget title;
   final Widget subTitle;
   final Widget trailing;
+  final void Function() onTap;
   const CustomTile({
     super.key,
     required this.color,
@@ -14,46 +16,45 @@ class CustomTile extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.trailing,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final gap = SizedBox(height: 8, width: 16,);
-    return InkWell(
+    final gap = SizedBox(height: 8, width: 16);
+    return GestureDetector(
       onTap: () {
-        print('Clicando no card: ');
+        onTap();
       },
+
       child: Container(
         padding: EdgeInsets.all(12),
         margin: EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: color, 
+          color: color,
           borderRadius: BorderRadius.circular(10),
         ),
-      
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-          leading,
-          gap,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              title,
-              gap,
-              subTitle,
-            ],
-          ),
-            ],
-          ),  
-          trailing,
-        ],
-      ),
+
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                leading,
+                gap,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [title, gap, subTitle],
+                ),
+              ],
+            ),
+            trailing,
+          ],
+        ),
       ),
     );
   }

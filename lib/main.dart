@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:primeiro_app_flutter/widgets/custom_person_tile.dart';
-import 'package:primeiro_app_flutter/widgets/custom_tile.dart';
-import 'package:primeiro_app_flutter/widgets/lista_pessoas.dart';
+import 'package:primeiro_app_flutter/routes/router.dart';
+import 'package:primeiro_app_flutter/routes/routes.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -12,27 +12,21 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      initialRoute: Routes.initialRoute,
+      routes: routes,
       title: 'Flutter Demo',
       theme: ThemeData(
         useMaterial3: false,
         colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 255, 0, 0)),
+        textTheme: TextTheme(
+          bodyMedium: TextStyle(color: const Color.fromARGB(255, 0, 0, 0)),
+          titleMedium: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          )
+        )
       ),
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('App do Keian'),
-        ),
-    body: CustomTile(
-    color: Colors.blue,
-    leading: Icon(Icons.person),
-    title: Text('Kauan'),
-    subTitle: Text('Desenvolvedor Flutter'),
-    trailing: Icon(Icons.arrow_forward_ios),
-          ),
-      )
     );
   }
 }
-
-
-
-
