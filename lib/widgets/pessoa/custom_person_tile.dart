@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:primeiro_app_flutter/extensions/extensions.dart';
 import 'package:primeiro_app_flutter/models/pessoa.dart';
-import 'package:primeiro_app_flutter/widgets/custom_tile.dart';
-import 'package:primeiro_app_flutter/widgets/pessoa_dialog.dart';
+import 'package:primeiro_app_flutter/widgets/core/custom_tile.dart';
+import 'package:primeiro_app_flutter/widgets/pessoa/pessoa_dialog.dart';
 
 class CustomPersonTile extends StatelessWidget {
   final Pessoa pessoa;
-  const CustomPersonTile({super.key, required this.pessoa});
+  const CustomPersonTile({
+    super.key,
+    required this.pessoa,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +19,7 @@ class CustomPersonTile extends StatelessWidget {
           barrierDismissible: false,
           context: context,
           builder: (context) {
-            return PessoaDialog(
-              pessoa: pessoa,
-            );
+            return PessoaDialog(pessoa: pessoa,);
           },
         );
       },

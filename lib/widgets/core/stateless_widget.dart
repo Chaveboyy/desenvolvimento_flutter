@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:primeiro_app_flutter/widgets/stateful_widget.dart';
+import 'package:primeiro_app_flutter/widgets/core/stateful_widget.dart';
 
 class MeuStatelessWidget extends StatefulWidget {
   const MeuStatelessWidget({super.key});
