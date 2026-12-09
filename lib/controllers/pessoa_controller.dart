@@ -22,9 +22,10 @@ class PessoaController extends ChangeNotifier {
     _loading = true;
     notifyListeners();
     try {
+      await Future.delayed(Duration(seconds: 1));
       final pessoas = await apiClient.get();
       _pessoas = pessoas;
-    // ignore: unused_catch_clause
+      // ignore: unused_catch_clause
     } on Exception catch (error) {
       //Tratamento da excessão
     } finally {
@@ -33,14 +34,9 @@ class PessoaController extends ChangeNotifier {
     }
   }
 
-  void adicionarPessoa(CriarPessoaDto criarPessoa) {
+  Future<void> adicionarPessoa(CriarPessoaDto criarPessoa) async {
     try {
-      final pessoa = Pessoa(
-        id: (_pessoas.length + 1).toString(),
-        nome: criarPessoa.nome,
-        altura: criarPessoa.altura,
-        peso: criarPessoa.peso,
-      );
+      final pessoa = await apiClient.post(criarPessoa);
 
       _pessoas.add(pessoa);
       mensagemNotifier.value = SucessMessage(
@@ -55,11 +51,17 @@ class PessoaController extends ChangeNotifier {
     }
   }
 
-  void removerPessoa(Pessoa pessoa) {
-    _pessoas.remove(pessoa);
-    mensagemNotifier.value = SucessMessage(
-      message: 'Pessoa removida com sucesso.',
-    );
-    notifyListeners();
+  Future<void> removerPessoa(Pessoa pessoa) async {
+    try {
+      await apiClient.delete(pessoa);
+      _pessoas.remove(pessoa);
+      mensagemNotifier.value = SucessMessage(
+        message: 'Pessoa removida com sucesso.',
+      );
+    // ignore: empty_catches, unused_catch_clause
+    } on Exception catch (error) {
+    } finally {
+      notifyListeners();
+    }
   }
 }

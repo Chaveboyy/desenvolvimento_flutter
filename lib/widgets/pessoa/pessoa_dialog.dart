@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:primeiro_app_flutter/controllers/pessoa_controller.dart';
 import 'package:primeiro_app_flutter/extensions/extensions.dart';
 import 'package:primeiro_app_flutter/models/pessoa.dart';
+import 'package:primeiro_app_flutter/routes/routes.dart';
 import 'package:primeiro_app_flutter/widgets/core/default_dialog_container.dart';
 
 class PessoaDialog extends StatelessWidget {
@@ -41,11 +42,23 @@ class PessoaDialog extends StatelessWidget {
               children: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                  onPressed: () {
-                    pessoaController.removerPessoa(pessoa);
-                    Navigator.of(context).pop();
+                  onPressed: () async {
+                    await pessoaController.removerPessoa(pessoa);
+                    if(context.mounted) Navigator.of(context).pop();
                   },
                   child: Text('Excluir', style: TextStyle(color: Colors.black)),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  onPressed: () async {
+                    Navigator.of(context).pushNamed(Routes.criarPessoaPage, arguments: {
+                      "pessoa": pessoa,
+                    });
+
+                    // await pessoaController.removerPessoa(pessoa);
+                    // if(context.mounted) Navigator.of(context).pop();
+                  },
+                  child: Text('Editar', style: TextStyle(color: Colors.black)),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),

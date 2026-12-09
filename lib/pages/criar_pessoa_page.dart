@@ -3,9 +3,11 @@ import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:primeiro_app_flutter/controllers/pessoa_controller.dart';
 import 'package:primeiro_app_flutter/models/criar_pessoa_dto.dart';
+import 'package:primeiro_app_flutter/models/pessoa.dart';
 
 class CriarPessoaPage extends StatefulWidget {
-  const CriarPessoaPage({super.key});
+  final Pessoa? pessoa;
+  const CriarPessoaPage({super.key, required this.pessoa});
 
   @override
   State<CriarPessoaPage> createState() => _CriarPessoaPageState();
@@ -18,6 +20,20 @@ class _CriarPessoaPageState extends State<CriarPessoaPage> {
   final alturaController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final pessoaController = GetIt.instance<PessoaController>();
+  bool isEditing = false;
+
+  @override
+  void initState() {
+    if (widget.pessoa != null) {
+      print("Pessoa: ${widget.pessoa!.toJson()}");
+      isEditing = true;
+      Pessoa pessoa = widget.pessoa!;
+      nomeController.text = pessoa.nome;
+      pesoController.text = pessoa.peso.toString();
+      alturaController.text = pessoa.altura.toString();
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,16 +107,25 @@ class _CriarPessoaPageState extends State<CriarPessoaPage> {
                 children: [
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (formKey.currentState?.validate() == true) {
-                          // ignore: unused_local_variable
-                          final criarPessoa = CriarPessoaDto(
-                            nome: nomeController.text,
-                            altura: int.parse(alturaController.text),
-                            peso: double.parse(pesoController.text),
-                          );
+                          if (!isEditing) {
+                            // ignore: unused_local_variable
+                            final criarPessoa = CriarPessoaDto(
+                              nome: nomeController.text,
+                              altura: int.parse(alturaController.text),
+                              peso: double.parse(pesoController.text),
+                            );
 
-                          pessoaController.adicionarPessoa(criarPessoa);
+                            await pessoaController.adicionarPessoa(criarPessoa);
+                          } else {
+                            final pessoaAtualizada = widget.pessoa!.copyWith(
+                              nome: nomeController.text,
+                              altura: int.parse(alturaController.text),
+                              peso: double.parse(pesoController.text),
+                            );
+                            
+                          }
 
                           Navigator.of(context).pop();
                         }
