@@ -25,6 +25,7 @@ class _CriarPessoaPageState extends State<CriarPessoaPage> {
   @override
   void initState() {
     if (widget.pessoa != null) {
+      // ignore: avoid_print
       print("Pessoa: ${widget.pessoa!.toJson()}");
       isEditing = true;
       Pessoa pessoa = widget.pessoa!;
@@ -119,15 +120,18 @@ class _CriarPessoaPageState extends State<CriarPessoaPage> {
 
                             await pessoaController.adicionarPessoa(criarPessoa);
                           } else {
+                            // ignore: unused_local_variable
                             final pessoaAtualizada = widget.pessoa!.copyWith(
                               nome: nomeController.text,
                               altura: int.parse(alturaController.text),
                               peso: double.parse(pesoController.text),
                             );
-                            
-                          }
 
-                          Navigator.of(context).pop();
+                            await pessoaController.atualizarPessoa(
+                              pessoaAtualizada,
+                            );
+                          }
+                          if (context.mounted) Navigator.of(context).pop();
                         }
                       },
                       child: Text('Salvar'),

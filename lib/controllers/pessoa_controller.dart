@@ -9,13 +9,15 @@ class PessoaController extends ChangeNotifier {
   List<Pessoa> _pessoas = [];
   List<Pessoa> get pessoas => _pessoas;
 
-  final apiClient = ApiClient();
+  final ApiClient apiClient;
 
   ValueNotifier<MessagesStates> mensagemNotifier = ValueNotifier(
     IddleMessage(),
   );
 
   bool _loading = false;
+
+  new({required this.apiClient});
   bool get loading => _loading;
 
   void listarPessoas() async {
@@ -25,9 +27,10 @@ class PessoaController extends ChangeNotifier {
       await Future.delayed(Duration(seconds: 1));
       final pessoas = await apiClient.get();
       _pessoas = pessoas;
-      // ignore: unused_catch_clause
-    } on Exception catch (error) {
-      //Tratamento da excessão
+    } on Exception catch (_) {
+      mensagemNotifier.value = ErrorMessage(
+        message: "Ocorreu um erro ao buscar pessoas.",
+      );
     } finally {
       _loading = false;
       notifyListeners();
@@ -43,11 +46,30 @@ class PessoaController extends ChangeNotifier {
         message: 'Pessoa adicionada com sucesso.',
       );
       notifyListeners();
-      // ignore: unused_catch_clause
-    } on Exception catch (error) {
+    } on Exception catch (_) {
       mensagemNotifier.value = ErrorMessage(
         message: 'Ocorreu um erro ao adicionar pessoa.',
       );
+    }
+  }
+
+  Future<void> atualizarPessoa(Pessoa criarPessoa) async {
+    try {
+      final pessoa = await apiClient.put(criarPessoa);
+
+      final pessoaIndex = _pessoas.indexWhere((e) => e.id == pessoa.id);
+
+      _pessoas[pessoaIndex] = pessoa;
+
+      mensagemNotifier.value = SucessMessage(
+        message: 'Pessoa atualizada com sucesso.',
+      );
+    } on Exception catch (_) {
+      mensagemNotifier.value = ErrorMessage(
+        message: 'Ocorreu um erro ao atualizar pessoa.',
+      );
+    } finally {
+      notifyListeners();
     }
   }
 
@@ -58,8 +80,7 @@ class PessoaController extends ChangeNotifier {
       mensagemNotifier.value = SucessMessage(
         message: 'Pessoa removida com sucesso.',
       );
-    // ignore: empty_catches, unused_catch_clause
-    } on Exception catch (error) {
+    } on Exception catch (_) {
     } finally {
       notifyListeners();
     }

@@ -3,11 +3,14 @@ import 'package:primeiro_app_flutter/models/criar_pessoa_dto.dart';
 import 'package:primeiro_app_flutter/models/pessoa.dart';
 
 class ApiClient {
-  final Dio dio = Dio();
+  final Dio dio;
+  final String apiUrl;
+
+  new({required this.dio, required this.apiUrl});
 
   //GET
   Future<List<Pessoa>> get() async {
-    final request = await dio.get("http://10.0.2.2:3000/pessoas");
+    final request = await dio.get("$apiUrl/pessoas");
 
     if (request.statusCode == 200) {
       final data = request.data;
@@ -25,7 +28,7 @@ class ApiClient {
   //POST
   Future<Pessoa> post(CriarPessoaDto criarPessoa) async {
     final request = await dio.post(
-      "http://10.0.2.2:3000/pessoas",
+      "$apiUrl/pessoas",
       data: criarPessoa.toJson(),
     );
 
@@ -37,9 +40,7 @@ class ApiClient {
 
   //DELETE
   Future<void> delete(Pessoa pessoa) async {
-    final request = await dio.delete(
-      "http://10.0.2.2:3000/pessoas/${pessoa.id}",
-    );
+    final request = await dio.delete("$apiUrl/pessoas/${pessoa.id}");
 
     if (request.statusCode != 200) {
       throw Exception("Status code inválido.");
@@ -49,13 +50,13 @@ class ApiClient {
   //PUT
   Future<Pessoa> put(Pessoa pessoa) async {
     final request = await dio.put(
-      "http://10.0.2.2:3000/pessoas/${pessoa.id}",
+      "$apiUrl/pessoas/${pessoa.id}",
       data: pessoa.toJson(),
     );
     if (request.statusCode == 200) {
       return Pessoa.fromJson(request.data);
     }
-      throw Exception("Status code inválido.");
+    throw Exception("Status code inválido.");
   }
 }
 
