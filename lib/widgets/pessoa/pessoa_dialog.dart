@@ -49,7 +49,7 @@ class PessoaDialog extends StatelessWidget {
                   child: Text('Excluir', style: TextStyle(color: Colors.black)),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                   onPressed: () async {
                     Navigator.of(context).pushNamed(Routes.criarPessoaPage, arguments: {
                       "pessoa": pessoa,
@@ -61,7 +61,7 @@ class PessoaDialog extends StatelessWidget {
                   child: Text('Editar', style: TextStyle(color: Colors.black)),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blueGrey),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },

@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> injector() async {
   final i = GetIt.instance;
 
-  i.registerFactory(() => ApiClient(dio: Dio(), apiUrl: "http://0.0.0.0:3000"));
+  i.registerFactory(() => ApiClient(dio: Dio(), apiUrl: "http://10.0.2.2:3000"));
 
   i.registerSingleton<SharedPreferences>(await SharedPreferences.getInstance());
 

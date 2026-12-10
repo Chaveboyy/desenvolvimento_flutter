@@ -23,7 +23,7 @@ class CustomPersonTile extends StatelessWidget {
           },
         );
       },
-      color: Colors.blueGrey,
+      color: Theme.of(context).primaryColor,
       leading: Text('ID: ${pessoa.id}'),
       title: Text(pessoa.nome, style: TextStyle(fontSize: 20)),
       subTitle: Text('Altura: ${pessoa.altura.paraAltura()}'),

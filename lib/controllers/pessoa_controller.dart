@@ -81,6 +81,9 @@ class PessoaController extends ChangeNotifier {
         message: 'Pessoa removida com sucesso.',
       );
     } on Exception catch (_) {
+      mensagemNotifier.value = ErrorMessage(
+        message: 'Ocorreu um erro ao remover pessoa.',
+      );
     } finally {
       notifyListeners();
     }

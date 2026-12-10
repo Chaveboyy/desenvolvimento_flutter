@@ -76,7 +76,7 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      appBar: AppBar(title: Text('App Bugadinho')),
+      appBar: AppBar(title: Text('Lista de Colaboradores')),
       body: ListenableBuilder(
         listenable: pessoaController,
         builder: (context, child) {
@@ -85,14 +85,17 @@ class _HomePageState extends State<HomePage> {
               child: CircularProgressIndicator(),
             );
           }
-          return ListaPessoa(pessoas: pessoaController.pessoas);
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: ListaPessoa(pessoas: pessoaController.pessoas),
+          );
         },
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).pushNamed(Routes.criarPessoaPage);
         },
-        child: Icon(Icons.navigate_next),
+        child: Icon(Icons.add, color: Theme.of(context).iconTheme.color,),
       ),
     );
   }
